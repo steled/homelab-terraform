@@ -52,9 +52,16 @@ echo -e "\033[41;106mExporting Sealed Secrets keys\033[0m"
 
 # all keys, so that SealedSecrets sealed with any (also newly created) key can be decrypted after a restore
 # (the transcrypt-encrypted copy for bootstrap.tf is bootstrap/sealed-secrets-keys.yaml in homelab-terraform)
+# cron runs as steled without a kubeconfig, therefore use the admin kubeconfig of kubeadm via sudo
+# write to a temporary file first, so that a failed export does not overwrite the last good one
 mkdir -p /ext/backups
-( umask 077; kubectl get secret -n kube-system -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml > /ext/backups/sealed-secrets-keys.yaml ) \
-  || echo -e "\033[41;101mExport of Sealed Secrets keys failed\033[0m"
+SEALED_SECRETS_FILE=/ext/backups/sealed-secrets-keys.yaml
+if ( umask 077; sudo kubectl --kubeconfig=/etc/kubernetes/admin.conf get secret -n kube-system -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml > $SEALED_SECRETS_FILE.tmp ); then
+  mv $SEALED_SECRETS_FILE.tmp $SEALED_SECRETS_FILE
+else
+  rm -f $SEALED_SECRETS_FILE.tmp
+  echo -e "\033[41;101mExport of Sealed Secrets keys failed\033[0m" >&2
+fi
 
 echo -e "\033[41;106mRunning rsync\033[0m"
 
