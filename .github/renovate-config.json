@@ -1,14 +1,5 @@
 {
-  "assigneesFromCodeOwners": true,
-  "branchPrefix": "renovate/",
-  "gitAuthor": "cheeky-badger-bot <219245588+cheeky-badger-bot@users.noreply.github.com>",
-  "ignorePaths": ["**/archive/**"],
-  "onboarding": false,
-  "platform": "github",
-  "prConcurrentLimit": 10,
-  "prHourlyLimit": 10,
-  "repositories": [
-    "steled/homelab-terraform"
-  ],
-  "username": "cheeky-badger-bot"
+  "ignorePaths": [
+    "**/archive/**"
+  ]
 }

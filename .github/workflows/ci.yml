@@ -1,0 +1,37 @@
+name: 🧪 CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    name: terraform
+    uses: steled/github-workflows/.github/workflows/terraform.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      transcrypt: true
+      terraform-init: true
+    secrets:
+      transcrypt-password: ${{ secrets.TRANSCRYPT_PASSWORD }}
+
+  ci:
+    name: ✅ CI
+    if: always()
+    needs: [terraform]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if a job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
