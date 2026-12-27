@@ -1,4 +1,4 @@
-![renovate workflow](https://github.com/steled/homelab-terraform/actions/workflows/renovate.yaml/badge.svg) ![terraform workflow](https://github.com/steled/homelab-terraform/actions/workflows/terraform.yaml/badge.svg)
+![renovate workflow](https://github.com/steled/homelab-terraform/actions/workflows/renovate.yml/badge.svg) ![terraform workflow](https://github.com/steled/homelab-terraform/actions/workflows/ci.yml/badge.svg)
 
 # homeserver-terraform
 
